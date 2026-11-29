@@ -12,14 +12,12 @@ import {
   GraduationCap,
   Image,
   Languages,
-  Linkedin,
   MapPin,
   Menu,
   Monitor,
   Moon,
   MousePointer2,
   Phone,
-  Send,
   Sun,
   Terminal,
   Wrench,
@@ -82,7 +80,13 @@ function Header({ theme, onThemeToggle }) {
     <header className="site-header">
       <div className="header-inner">
         <a className="brand" href="#home" aria-label={`${profile.name}, home`} onClick={closeMenu}>
-          <span className="brand-mark">{profile.initials}</span>
+          <span className="brand-mark">
+            <img
+              src="/favicon/arc%20logo.png"
+              alt=""
+              onError={(event) => event.currentTarget.remove()}
+            />
+          </span>
         <span className="brand-name">{profile.firstName}<span>.</span></span>
         </a>
 
@@ -145,7 +149,7 @@ function Hero() {
           </div>
         </div>
 
-        <div className="hero-art" role="img" aria-label={`Abstract geometric portrait illustration representing ${profile.name}`}>
+        <div className="hero-art" role="img" aria-label={`Portrait of ${profile.name}`}>
           <div className="art-orbit orbit-one" />
           <div className="art-orbit orbit-two" />
           <div className="art-dot dot-one" />
@@ -153,14 +157,12 @@ function Hero() {
           <div className="art-cross">+</div>
           <div className="art-grid" />
           <div className="portrait-card">
-            <div className="portrait-topline"><span>SUPPORT × SYSTEMS</span><span>01 — 02</span></div>
+            <div className="portrait-topline"><span>BS INFORMATION TECHNOLOGY</span><span>2026</span></div>
             <div className="portrait-figure">
-              <div className="figure-sun" />
-              <div className="figure-halo" />
-              <div className="figure-head" />
-              <div className="figure-neck" />
-              <div className="figure-body" />
-              <div className="figure-detail" />
+              <img
+                src="/assets/profile-pictures/DSC04516.JPG"
+                alt={profile.name}
+              />
             </div>
             <div className="portrait-caption">
               <span className="caption-mark">✳</span>
@@ -277,7 +279,10 @@ function FeaturedProject() {
 function Projects() {
   const [activeFilter, setActiveFilter] = useState(projectFilters[0]);
   useReveal(activeFilter);
-  const isProjectVisible = activeFilter === projectFilters[0] || activeFilter === featuredProject.category;
+  const categoryMap = { "WEB DEV": "Web Development" };
+  const isProjectVisible =
+    activeFilter === projectFilters[0] ||
+    categoryMap[activeFilter] === featuredProject.category;
 
   return (
     <section className="projects-section section-shell section-space" id="projects">
@@ -464,13 +469,10 @@ function Credentials() {
 }
 
 function Contact() {
-  const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const socialLinks = [
-    { label: "LinkedIn", href: profile.links.linkedin, icon: Linkedin },
-    { label: "GitHub", href: profile.links.github, icon: Github },
-    { label: "Facebook", href: profile.links.facebook, icon: MousePointer2 },
-  ].filter((link) => link.href);
+    { label: "Facebook", href: "https://www.facebook.com/arcdinelvalenzuela1/", icon: MousePointer2 },
+  ];
 
   const copyEmail = async () => {
     try {
@@ -480,11 +482,6 @@ function Contact() {
     } catch {
       window.location.href = `mailto:${profile.email}`;
     }
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setSubmitted(true);
   };
 
   return (
@@ -506,58 +503,38 @@ function Contact() {
             <a className="phone-contact" href={`tel:${profile.phone.replaceAll(" ", "")}`}>
               <Phone size={15} /> {profile.phone}
             </a>
-            {socialLinks.length > 0 ? (
-              <div className="social-links">
-                {socialLinks.map(({ label, href, icon: Icon }) => (
-                  <a href={href} key={label} target="_blank" rel="noreferrer">
-                    <Icon size={16} /> {label} <ArrowUpRight size={13} />
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <p className="social-placeholder">Add your social profile URLs in <code>src/data.js</code>.</p>
-            )}
+            <div className="social-links">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <a href={href} key={label} target="_blank" rel="noreferrer">
+                  <Icon size={16} /> {label} <ArrowUpRight size={13} />
+                </a>
+              ))}
+            </div>
           </div>
           <div className="contact-form-wrap reveal">
-            {submitted ? (
-              <div className="form-feedback" role="status">
-                <span className="feedback-icon"><Check size={23} /></span>
-                <h3>Your message is ready to go.</h3>
-                <p>This demo form isn’t connected to a sending service yet, so nothing was sent. Please email me directly at <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
-                <button className="button button-outline" type="button" onClick={() => setSubmitted(false)}>Back to the form</button>
+            <div className="contact-form resume-download">
+              <div className="form-heading">
+                <h3>Download My Resume</h3>
+                <span className="mono">PDF DOCUMENT</span>
               </div>
-            ) : (
-              <form className="contact-form" onSubmit={handleSubmit}>
-                <div className="form-heading">
-                  <h3>Send a note</h3>
-                  <span className="mono">I’LL BE IN TOUCH</span>
-                </div>
-                <label>
-                  <span>Your name</span>
-                  <input type="text" name="name" autoComplete="name" placeholder="How should I call you?" required maxLength={100} />
-                </label>
-                <label>
-                  <span>Email address</span>
-                  <input type="email" name="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
-                </label>
-                <label>
-                  <span>Subject</span>
-                  <input type="text" name="subject" placeholder="What’s on your mind?" required maxLength={150} />
-                </label>
-                <label>
-                  <span>Message</span>
-                  <textarea name="message" rows="4" placeholder="Tell me a little about it..." required maxLength={3000} />
-                </label>
-                <button className="button button-primary form-submit" type="submit">
-                  Prepare message <Send size={16} />
-                </button>
-                <p className="form-disclaimer">This form is a front-end demo and does not send or store your message.</p>
-              </form>
-            )}
+              <p>View my experience, skills, education, and technical qualifications.</p>
+              <a className="button button-primary form-submit" href={profile.resumeUrl} download>
+                Download Resume <ArrowDownRight size={16} />
+              </a>
+            </div>
           </div>
         </div>
         <footer className="site-footer">
-          <a className="footer-brand" href="#home">{profile.initials}<span>.</span></a>
+          <a className="footer-brand" href="#home" aria-label={`${profile.name}, back to top`}>
+            <span className="footer-logo-mark">
+              <img
+                src="/favicon/arc%20logo.png"
+                alt=""
+                onError={(event) => event.currentTarget.remove()}
+              />
+            </span>
+            <span className="footer-logo-dot">.</span>
+          </a>
           <span>DESIGNED WITH CURIOSITY · {new Date().getFullYear()}</span>
           <a className="back-top" href="#home">BACK TO TOP <ArrowUpRight size={13} /></a>
         </footer>

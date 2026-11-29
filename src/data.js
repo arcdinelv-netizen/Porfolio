@@ -5,7 +5,7 @@ export const profile = {
   title: "IT Graduate | IT Support | Computer Systems Servicing | Web Development",
   summary:
     "Information Technology professional with hands-on experience in computer troubleshooting, hardware and software maintenance, operating system installation, and technical support. Knowledgeable in Computer Systems Servicing. Capable of providing technical assistance, maintaining IT equipment, and supporting efficient technology operations.",
-  location: "Philippines",
+  location: "J.Santiago Street, Brgy. Malanday, Valenzuela City, 1444",
   status: "Fresh Graduate / Open to Opportunities",
   targetRoles: [
     "Junior Web Developer",
@@ -16,10 +16,11 @@ export const profile = {
   ],
   email: "arcdinelvalenzuela@gmail.com",
   phone: "+63 956 532 5308",
+  resumeUrl: "/assets/resume/Arc_Dinel_Valenzuela_RESUME.pdf",
   links: {
-    github: "",
-    linkedin: "",
-    facebook: "",
+    github: "https://github.com/arcdinelv-netizen",
+    linkedin: "https://www.linkedin.com/in/arc-di%C3%B1el-valenzuela-901861367/",
+    facebook: "https://www.facebook.com/arcdinelvalenzuela1/",
   },
 };
 
@@ -33,11 +34,12 @@ export const navigation = [
 ];
 
 export const projectFilters = [
-  "All Projects",
-  "Web Development",
-  "Mobile Development",
-  "UI/UX Design",
-  "Academic Projects",
+  "ALL PROJECT",
+  "WEB DEV",
+  "MOBILE DEV",
+  "GAME",
+  "POSTER",
+  "ACADEMIC PROJECTS",
 ];
 
 export const featuredProject = {
@@ -123,12 +125,29 @@ export const skillGroups = [
   {
     title: "Productivity Tools",
     icon: "file",
-    skills: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"],
+    skills: [
+      "Microsoft Word",
+      "Microsoft Excel",
+      "Microsoft PowerPoint",
+      "Google Docs",
+      "Google Spreadsheet",
+      "Microsoft",
+      "Zoom",
+      "Outlook",
+    ],
   },
   {
     title: "Multimedia",
     icon: "image",
-    skills: ["Autodesk 3ds Max", "Blender", "Adobe Photoshop"],
+    skills: [
+      "Autodesk 3ds Max",
+      "Blender",
+      "Adobe Photoshop",
+      "Canva",
+      "Capcut",
+      "Wondershare Filmora",
+      "Adobe Illustrator",
+    ],
   },
 ];
 

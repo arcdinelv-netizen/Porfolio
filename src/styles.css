@@ -14,20 +14,20 @@
 :root {
   font-family: "DM Sans", sans-serif;
   color-scheme: dark;
-  --page: #101b35;
-  --surface: #172746;
-  --surface-raised: #1c2d4d;
-  --surface-soft: #1a2945;
+  --page: #202124;
+  --surface: #292a2d;
+  --surface-raised: #323336;
+  --surface-soft: #2d2e31;
   --text: #f4f1e8;
-  --text-muted: #aab6c8;
-  --text-dim: #7889a3;
+  --text-muted: #b4b4b0;
+  --text-dim: #92938f;
   --accent: #f2c14e;
   --accent-ink: #172746;
-  --line: rgba(215, 224, 238, 0.13);
-  --line-strong: rgba(215, 224, 238, 0.23);
-  --shadow: 0 24px 70px rgba(5, 12, 27, 0.24);
-  --header-bg: rgba(16, 27, 53, 0.82);
-  --hero-card: #1b2b48;
+  --line: rgba(244, 241, 232, 0.12);
+  --line-strong: rgba(244, 241, 232, 0.21);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  --header-bg: rgba(32, 33, 36, 0.82);
+  --hero-card: #323336;
   --input-bg: rgba(244, 241, 232, 0.035);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -65,6 +65,10 @@ a { color: inherit; text-decoration: none; }
 .header-inner { @apply flex h-full items-center justify-between; }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
 .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: -0.07em; }
+.brand-mark { position: relative; overflow: hidden; }
+.brand-mark img { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:root[data-theme="light"] .brand-mark img,
+:root[data-theme="light"] .footer-logo-mark img { filter: invert(1); }
 .brand-name { font-family: "Manrope", sans-serif; font-size: 15px; font-weight: 800; letter-spacing: -0.05em; }
 .brand-name span, .footer-brand span { color: var(--accent); }
 .main-nav { display: flex; height: 100%; align-items: center; gap: 34px; }
@@ -108,6 +112,7 @@ h1, h2, h3, p { margin-top: 0; }
 .portrait-card:hover { transform: rotate(0) translateY(-5px); }
 .portrait-topline { display: flex; justify-content: space-between; color: var(--text-dim); font-family: "DM Mono", monospace; font-size: 7px; letter-spacing: 0.11em; }
 .portrait-figure { position: relative; height: 290px; margin-top: 11px; overflow: hidden; background: #d7d1bd; }
+.portrait-figure img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
 .figure-sun { position: absolute; top: 26px; right: 24px; width: 96px; height: 96px; border-radius: 50%; background: #e6b847; }
 .figure-halo { position: absolute; top: 46px; left: 63px; width: 154px; height: 154px; border: 1px solid rgba(23, 39, 70, 0.3); border-radius: 50%; }
 .figure-head { position: absolute; z-index: 2; top: 66px; left: 103px; width: 86px; height: 105px; border-radius: 48% 48% 45% 45%; background: #a96d4f; transform: rotate(-4deg); }
@@ -121,6 +126,10 @@ h1, h2, h3, p { margin-top: 0; }
 .portrait-caption strong { color: var(--text); font-weight: 600; }
 .caption-mark { color: var(--accent); font-size: 22px; }
 .portrait-caption svg { margin-left: auto; color: var(--accent); }
+.footer-brand { display: inline-flex; align-items: center; font-family: "Manrope", sans-serif; font-size: 18px; font-weight: 800; }
+.footer-logo-mark { position: relative; display: grid; width: 35px; height: 35px; overflow: hidden; place-items: center; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-family: "DM Mono", monospace; font-size: 10px; }
+.footer-logo-mark img { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-logo-dot { color: var(--accent); }
 .art-orbit { position: absolute; border: 1px solid color-mix(in srgb, var(--accent) 23%, transparent); border-radius: 50%; }
 .orbit-one { width: 360px; height: 360px; animation: orbit 35s linear infinite; }
 .orbit-one::before { position: absolute; top: 22px; left: 41px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); content: ""; }
@@ -294,6 +303,8 @@ h1, h2, h3, p { margin-top: 0; }
 .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
 .form-submit { width: 100%; margin-top: 2px; }
 .form-disclaimer { margin: 10px 0 0; color: var(--text-dim); font-size: 8px; line-height: 1.5; text-align: center; }
+.resume-download { display: flex; min-height: 465px; flex-direction: column; justify-content: center; }
+.resume-download p { max-width: 380px; margin: 0 0 24px; color: var(--text-muted); font-size: 11px; line-height: 1.8; }
 .form-feedback { display: flex; min-height: 465px; flex-direction: column; align-items: flex-start; justify-content: center; padding: 32px; border: 1px solid var(--line); background: var(--surface); }
 .feedback-icon { display: grid; width: 48px; height: 48px; margin-bottom: 22px; place-items: center; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); }
 .form-feedback h3 { margin-bottom: 11px; font-family: "Manrope", sans-serif; font-size: 20px; letter-spacing: -0.05em; }
