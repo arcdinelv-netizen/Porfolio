@@ -233,7 +233,6 @@ function FeaturedProject() {
         <div className="project-actions">
           <ProjectAction href={projectUrl} label="View Project" icon={ArrowUpRight} primary />
           <ProjectAction href={featuredProject.github} label="GitHub" icon={Github} />
-          <ProjectAction href={featuredProject.demo} label="Live Demo" icon={ArrowUpRight} />
         </div>
       </div>
       <div className="featured-project-visual">
