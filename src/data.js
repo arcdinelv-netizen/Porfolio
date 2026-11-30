@@ -34,33 +34,182 @@ export const navigation = [
 ];
 
 export const projectFilters = [
-  "ALL PROJECT",
-  "WEB DEV",
-  "MOBILE DEV",
-  "GAME",
-  "POSTER",
-  "ACADEMIC PROJECTS",
+  "All Projects",
+  "Web Development",
+  "Game Development",
+  "Multimedia",
+  "Graphic Design",
+  "Academic Projects",
 ];
 
-export const featuredProject = {
-  title: "Malanday EduTrack",
-  category: "Web Development",
-  type: "Web-Based Student Records System",
-  description:
-    "Developed a student document request and scheduling system using React, JavaScript, Firebase, and Firestore.",
-  technologies: ["React", "JavaScript", "Firebase", "Firestore"],
-  features: [
-    "Admin dashboard",
-    "Student dashboard",
-    "Document request management",
-    "Request tracking",
-    "QR code document verification",
-    "Document scheduling",
-  ],
-  screenshots: [],
-  github: "",
-  demo: "",
-};
+export const projects = [
+  {
+    slug: "malanday-edutrack",
+    title: "Malanday EduTrack",
+    category: "Web Development",
+    description:
+      "A student records and document request system with request tracking, scheduling, and QR code verification.",
+    overview:
+      "Built to bring student document requests and school-side processing into one web-based workflow.",
+    cover: "/assets/pictures/Web dev/mnhs.png",
+    photos: [
+      {
+        src: "/assets/pictures/Web dev/mnhs.png",
+        alt: "Malanday National High School website with document verification navigation",
+      },
+    ],
+    videos: [],
+    tools: ["React", "JavaScript", "Firebase", "Firestore"],
+    features: [
+      "Admin dashboard",
+      "Student dashboard",
+      "Document request management",
+      "Request tracking",
+      "QR code document verification",
+      "Document scheduling",
+    ],
+  },
+  {
+    slug: "kuya-kyle-siomai-haus",
+    title: "Kuya Kyle Siomai Haus",
+    category: "Web Development",
+    tools: [],
+    description:
+      "A restaurant website concept showcasing the brand, menu, and ordering experience.",
+    overview:
+      "A bright, food-focused website for Kuya Kyle Siomai Haus, with dedicated home, menu, about, and contact sections.",
+    cover: "/assets/pictures/Web dev/Kuyakyle.png",
+    photos: [
+      {
+        src: "/assets/pictures/Web dev/Kuyakyle.png",
+        alt: "Kuya Kyle Siomai Haus website homepage",
+      },
+    ],
+    videos: [],
+  },
+  {
+    slug: "pampangas-best-app",
+    title: "Pampangga's Best App",
+    category: "Mobile App",
+    filterCategory: "Multimedia",
+    tools: [],
+    description:
+      "A mobile cooking companion concept with separate customer and admin entry points.",
+    overview:
+      "The supplied app screen introduces Pampangga's Best and its cooking companion experience, with account creation and login actions.",
+    cover: "/assets/pictures/Mobile dev/Pampangga's best.png",
+    coverFit: "contain",
+    photos: [
+      {
+        src: "/assets/pictures/Mobile dev/Pampangga's best.png",
+        alt: "Pampangga's Best mobile app welcome screen",
+      },
+    ],
+    videos: [
+      {
+        title: "App walkthrough",
+        src: "/assets/Videos/Mobiledev-videos/Pampangga's Best App.mp4",
+      },
+    ],
+  },
+  {
+    slug: "fury-of-the-arena",
+    title: "Fury of the Arena",
+    category: "Game Development",
+    tools: ["Unity"],
+    description:
+      "A Unity game project featuring a fantasy arena, character selection, and a playable main menu.",
+    overview:
+      "The provided Unity capture shows the Fury of the Arena main menu and its start and how-to-play screens.",
+    cover: "/assets/pictures/Game/Game dev 2.png",
+    photos: [
+      {
+        src: "/assets/pictures/Game/Game dev 2.png",
+        alt: "Fury of the Arena Unity main menu in the game simulator",
+      },
+    ],
+    videos: [
+      {
+        title: "Game development walkthrough",
+        src: "/assets/Videos/game-videos/Game Dev 2.mp4",
+      },
+    ],
+  },
+  {
+    slug: "3d-character-animation",
+    title: "3D Character Animation",
+    category: "Game Development",
+    tools: ["Autodesk 3ds Max"],
+    description:
+      "A 3D modeling and animation study, documented with a model screenshot and animation video.",
+    overview:
+      "The uploaded 3D project image and character animation clip are grouped together as a single animation study.",
+    cover: "/assets/pictures/Game/Character 1.png",
+    videos: [
+      {
+        title: "Character animation",
+        src: "/assets/Videos/game-videos/Animation Character.mp4",
+      },
+    ],
+    photos: [
+      {
+        src: "/assets/pictures/Game/Character 1.png",
+        alt: "3D model project shown in Autodesk 3ds Max",
+      },
+    ],
+  },
+  {
+    slug: "calculator-activity",
+    title: "Calculator",
+    category: "Academic Projects",
+    projectType: "Programming Exercise",
+    description: "A calculator application developed as a programming activity.",
+    overview: "An interactive calculator with keyboard input, recent calculations, and guarded arithmetic operations.",
+    cover: null,
+    interactiveDemo: "calculator",
+    screenshots: [],
+    photos: [],
+    videos: [],
+    technologies: ["React", "JavaScript"],
+    learningObjectives: ["Apply arithmetic operations to user input", "Handle decimal values and invalid results"],
+    concepts: ["Component state", "Event handling", "Numeric validation"],
+    role: "Interactive portfolio demonstration implementation.",
+  },
+  {
+    slug: "click-count-game",
+    title: "Click Count Game",
+    category: "Academic Projects",
+    projectType: "Interactive Game",
+    description: "An interactive clicking game.",
+    overview: "A timed 10-second round counts clicks, calculates a score, and stores the best result locally.",
+    cover: null,
+    interactiveDemo: "click-count",
+    screenshots: [],
+    photos: [],
+    videos: [],
+    technologies: ["React", "JavaScript", "localStorage"],
+    learningObjectives: ["Manage a timed interaction", "Persist a best score between visits"],
+    concepts: ["State", "Timer lifecycle", "Browser storage"],
+    role: "Interactive portfolio demonstration implementation.",
+  },
+  {
+    slug: "algorithm-activities",
+    title: "Algorithm Activities",
+    category: "Academic Projects",
+    projectType: "Algorithm Activities",
+    description: "A collection of algorithm-related school activities.",
+    overview: "Step through working examples of search, sorting, recursion, dynamic programming, and divide-and-conquer algorithms.",
+    cover: null,
+    interactiveDemo: "algorithms",
+    screenshots: [],
+    photos: [],
+    videos: [],
+    technologies: ["React", "JavaScript"],
+    learningObjectives: ["Trace algorithm state one step at a time", "Compare search, sorting, recursion, and tabulation"],
+    concepts: ["Binary search", "Bubble sort", "Merge sort", "Selection sort", "Recursion", "Dynamic programming", "Divide and conquer"],
+    role: "Interactive portfolio demonstration implementation.",
+  },
+];
 
 export const experience = {
   role: "IT Support Intern",

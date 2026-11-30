@@ -8,7 +8,6 @@ import {
   Code2,
   Database,
   FileText,
-  Github,
   GraduationCap,
   Image,
   Languages,
@@ -27,15 +26,17 @@ import {
   certification,
   education,
   experience,
-  featuredProject,
   languages,
   navigation,
   profile,
   projectFilters,
+  projects,
   seminars,
   skillGroups,
   strengths,
 } from "./data.js";
+import ProjectCard from "./ProjectCard.jsx";
+import ProjectDetails from "./ProjectDetails.jsx";
 
 const iconMap = {
   code: Code2,
@@ -71,15 +72,31 @@ function useReveal(refreshKey) {
   }, [refreshKey]);
 }
 
-function Header({ theme, onThemeToggle }) {
+function Header({ theme, onThemeToggle, isProjectPage, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+  const headerNavigation = isProjectPage
+    ? [{ label: "All Projects", href: "/#projects" }]
+    : navigation;
+
+  const handleNavigation = (event, href) => {
+    closeMenu();
+    if (href.startsWith("/")) {
+      event.preventDefault();
+      onNavigate(href);
+    }
+  };
 
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand" href="#home" aria-label={`${profile.name}, home`} onClick={closeMenu}>
+        <a
+          className="brand"
+          href={isProjectPage ? "/#projects" : "#home"}
+          aria-label={`${profile.name}, home`}
+          onClick={(event) => handleNavigation(event, isProjectPage ? "/#projects" : "#home")}
+        >
           <span className="brand-mark">
             <img
               src="/favicon/arc%20logo.png"
@@ -101,8 +118,8 @@ function Header({ theme, onThemeToggle }) {
         </button>
 
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
-          {navigation.map((item) => (
-            <a href={item.href} key={item.href} onClick={closeMenu}>{item.label}</a>
+          {headerNavigation.map((item) => (
+            <a href={item.href} key={item.href} onClick={(event) => handleNavigation(event, item.href)}>{item.label}</a>
           ))}
           <button
             className="theme-toggle"
@@ -135,7 +152,7 @@ function Hero() {
           <p className="hero-intro">{profile.summary}</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">
-              Featured project <ArrowDownRight size={17} />
+              All projects <ArrowDownRight size={17} />
             </a>
             <a className="button button-quiet" href="#experience">
               My experience <ArrowUpRight size={16} />
@@ -166,7 +183,7 @@ function Hero() {
             </div>
             <div className="portrait-caption">
               <span className="caption-mark">✳</span>
-              <span>Keep systems running.<br /><strong>Make them more useful.</strong></span>
+              <span>PAMANTASAN NG LUNGSOD NG VALENZUELA<br /><strong>V.I.T.S.</strong></span>
               <ArrowUpRight size={17} />
             </div>
           </div>
@@ -175,7 +192,7 @@ function Hero() {
         </div>
       </div>
       <div className="hero-bottom-line">
-        <span>BASED IN {profile.location.toUpperCase()}</span>
+        <span>Keep systems running.<br /><strong>Make them more useful.</strong></span>
         <span className="hero-bottom-center">IT SUPPORT · WEB · DATABASES</span>
         <span>AVAILABLE FOR OPPORTUNITIES</span>
       </div>
@@ -183,114 +200,21 @@ function Hero() {
   );
 }
 
-function ProjectAction({ href, label, icon: Icon, primary = false }) {
-  const className = `button project-action${primary ? " button-primary" : " button-outline"}`;
-
-  if (!href) {
-    return (
-      <button
-        className={className}
-        type="button"
-        disabled
-        title={`Add the ${label.toLowerCase()} URL in src/data.js`}
-      >
-        {label} <Icon size={15} />
-      </button>
-    );
-  }
-
-  return (
-    <a className={className} href={href} target="_blank" rel="noreferrer">
-      {label} <Icon size={15} />
-    </a>
-  );
-}
-
-function FeaturedProject() {
-  const projectUrl = featuredProject.demo || featuredProject.github;
-
-  return (
-    <article className="featured-project reveal">
-      <div className="featured-project-copy">
-        <div className="project-meta">
-          <span className="project-category mono">FEATURED PROJECT · {featuredProject.category.toUpperCase()}</span>
-          <span className="project-number mono">WEB-BASED SYSTEM</span>
-        </div>
-        <h3>{featuredProject.title}</h3>
-        <p className="featured-project-type">{featuredProject.type}</p>
-        <p className="project-description">{featuredProject.description}</p>
-        <div className="tag-list">
-          {featuredProject.technologies.map((technology) => (
-            <span className="tag" key={technology}>{technology}</span>
-          ))}
-        </div>
-        <h4 className="feature-list-heading">System features</h4>
-        <ul className="feature-list">
-          {featuredProject.features.map((feature) => (
-            <li key={feature}><Check size={14} /> {feature}</li>
-          ))}
-        </ul>
-        <div className="project-actions">
-          <ProjectAction href={projectUrl} label="View Project" icon={ArrowUpRight} primary />
-          <ProjectAction href={featuredProject.github} label="GitHub" icon={Github} />
-        </div>
-      </div>
-      <div className="featured-project-visual">
-        {featuredProject.screenshots.length > 0 ? (
-          <div className="project-screenshots">
-            {featuredProject.screenshots.map((screenshot) => (
-              <img
-                key={screenshot.src}
-                src={screenshot.src}
-                alt={screenshot.alt || `${featuredProject.title} screenshot`}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="project-screenshot-placeholder" role="img" aria-label={`${featuredProject.title} screenshot placeholder`}>
-            <div className="preview-toolbar">
-              <span /><span /><span />
-              <span className="preview-address">malanday-edutrack / dashboard</span>
-            </div>
-            <div className="preview-content">
-              <div className="preview-sidebar">
-                <span className="preview-monogram">ME</span>
-                <span /><span /><span /><span />
-              </div>
-              <div className="preview-dashboard">
-                <span className="preview-label mono">SCREENSHOT PLACEHOLDER</span>
-                <strong>Malanday EduTrack</strong>
-                <span className="preview-copy">Add your project screenshots to <code>featuredProject.screenshots</code> in <code>src/data.js</code>.</span>
-                <div className="preview-stat-row"><i /><i /><i /></div>
-                <div className="preview-table"><i /><i /><i /><i /></div>
-              </div>
-            </div>
-          </div>
-        )}
-        <span className="preview-caption mono">
-          {featuredProject.screenshots.length > 0 ? "PROJECT SCREENSHOTS" : "PREVIEW PLACEHOLDER · ADD REAL SCREENSHOTS"}
-        </span>
-      </div>
-    </article>
-  );
-}
-
-function Projects() {
+function Projects({ onNavigate }) {
   const [activeFilter, setActiveFilter] = useState(projectFilters[0]);
   useReveal(activeFilter);
-  const categoryMap = { "WEB DEV": "Web Development" };
-  const isProjectVisible =
-    activeFilter === projectFilters[0] ||
-    categoryMap[activeFilter] === featuredProject.category;
+  const visibleProjects = activeFilter === projectFilters[0]
+    ? projects
+    : projects.filter((project) => (project.filterCategory || project.category) === activeFilter);
 
   return (
     <section className="projects-section section-shell section-space" id="projects">
       <div className="section-heading reveal">
         <div>
-          <span className="section-index mono">02 — SELECTED WORK</span>
-          <h2>Built to <span className="serif-italic">be useful.</span></h2>
+          <span className="section-index mono">02 — CREATIVE STUDIO</span>
+          <h2>All <span className="serif-italic">projects.</span></h2>
         </div>
-        <p>A student records system bringing document requests, scheduling, and verification together.</p>
+        <p>Selected web, multimedia, and interactive work.</p>
       </div>
       <div className="project-toolbar">
         <div className="filter-list" role="group" aria-label="Filter projects by category">
@@ -306,12 +230,20 @@ function Projects() {
             </button>
           ))}
         </div>
-        <span className="project-count mono">{isProjectVisible ? "01" : "00"} PROJECTS</span>
+        <span className="project-count mono">{String(visibleProjects.length).padStart(2, "0")} PROJECTS</span>
       </div>
-      {isProjectVisible ? (
-        <FeaturedProject />
-      ) : (
-        <p className="empty-projects" role="status">No projects in this category yet. More verified work will be added here.</p>
+      <div className="project-grid">
+        {visibleProjects.map((project, index) => (
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            index={index}
+            onNavigate={onNavigate}
+          />
+        ))}
+      </div>
+      {visibleProjects.length === 0 && (
+        <p className="empty-projects" role="status">No verified projects in this category yet.</p>
       )}
     </section>
   );
@@ -543,6 +475,7 @@ function Contact() {
 }
 
 export default function App() {
+  const [pathname, setPathname] = useState(() => window.location.pathname);
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
@@ -562,17 +495,65 @@ export default function App() {
     }
   }, [theme]);
 
+  useEffect(() => {
+    const handlePopState = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const navigateTo = (href) => {
+    window.history.pushState({}, "", href);
+    setPathname(window.location.pathname);
+  };
+
+  const projectSlug = pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1];
+  const activeProject = projects.find((project) => project.slug === projectSlug);
+  const activeProjectIndex = projects.findIndex((project) => project.slug === projectSlug);
+  const isProjectPage = pathname.startsWith("/projects/");
+
+  useEffect(() => {
+    if (pathname === "/" && window.location.hash) {
+      requestAnimationFrame(() => {
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+      });
+      return;
+    }
+    if (isProjectPage) window.scrollTo(0, 0);
+  }, [pathname, isProjectPage]);
+
+  useEffect(() => {
+    document.title = activeProject
+      ? `${activeProject.title} — ${profile.name}`
+      : `${profile.name} — IT Support & Web Development`;
+  }, [activeProject]);
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Header theme={theme} onThemeToggle={() => setTheme((current) => current === "dark" ? "light" : "dark")} />
+      <Header
+        theme={theme}
+        onThemeToggle={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+        isProjectPage={isProjectPage}
+        onNavigate={navigateTo}
+      />
       <main id="main">
-        <Hero />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Credentials />
-        <Contact />
+        {isProjectPage ? (
+          <ProjectDetails
+            project={activeProject}
+            previousProject={activeProjectIndex > 0 ? projects[activeProjectIndex - 1] : null}
+            nextProject={activeProjectIndex >= 0 && activeProjectIndex < projects.length - 1 ? projects[activeProjectIndex + 1] : null}
+            onNavigate={navigateTo}
+          />
+        ) : (
+          <>
+            <Hero />
+            <Experience />
+            <Projects onNavigate={navigateTo} />
+            <Skills />
+            <Credentials />
+            <Contact />
+          </>
+        )}
       </main>
     </>
   );
