@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  ArrowLeft,
   ArrowDown,
   ArrowDownRight,
+  ArrowRight,
   ArrowUpRight,
   Award,
   Check,
@@ -202,10 +204,55 @@ function Hero() {
 
 function Projects({ onNavigate }) {
   const [activeFilter, setActiveFilter] = useState(projectFilters[0]);
+  const [canScrollBackward, setCanScrollBackward] = useState(false);
+  const [canScrollForward, setCanScrollForward] = useState(false);
+  const projectGridRef = useRef(null);
   useReveal(activeFilter);
   const visibleProjects = activeFilter === projectFilters[0]
     ? projects
     : projects.filter((project) => (project.filterCategory || project.category) === activeFilter);
+
+  useEffect(() => {
+    const projectGrid = projectGridRef.current;
+    if (!projectGrid) return;
+
+    const updateNavigation = () => {
+      const maxScroll = projectGrid.scrollWidth - projectGrid.clientWidth;
+      setCanScrollBackward(projectGrid.scrollLeft > 1);
+      setCanScrollForward(maxScroll - projectGrid.scrollLeft > 1);
+    };
+
+    projectGrid.scrollLeft = 0;
+    updateNavigation();
+    projectGrid.addEventListener("scroll", updateNavigation, { passive: true });
+    window.addEventListener("resize", updateNavigation);
+    return () => {
+      projectGrid.removeEventListener("scroll", updateNavigation);
+      window.removeEventListener("resize", updateNavigation);
+    };
+  }, [activeFilter, visibleProjects.length]);
+
+  const moveCarousel = (direction) => {
+    const projectGrid = projectGridRef.current;
+    const firstCard = projectGrid?.firstElementChild;
+    if (!projectGrid || !firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(projectGrid).columnGap) || 0;
+    const distance = firstCard.getBoundingClientRect().width + gap;
+    const maxScroll = projectGrid.scrollWidth - projectGrid.clientWidth;
+    projectGrid.scrollTo({
+      left: Math.max(0, Math.min(projectGrid.scrollLeft + direction * distance, maxScroll)),
+      behavior: "smooth",
+    });
+  };
+
+  const handleCarouselKeyDown = (event) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      moveCarousel(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  };
 
   return (
     <section className="projects-section section-shell section-space" id="projects">
@@ -232,15 +279,41 @@ function Projects({ onNavigate }) {
         </div>
         <span className="project-count mono">{String(visibleProjects.length).padStart(2, "0")} PROJECTS</span>
       </div>
-      <div className="project-grid">
-        {visibleProjects.map((project, index) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            index={index}
-            onNavigate={onNavigate}
-          />
-        ))}
+      <div className="project-carousel">
+        <button
+          className="project-carousel-button icon-button"
+          type="button"
+          aria-label="Previous projects"
+          disabled={!canScrollBackward}
+          onClick={() => moveCarousel(-1)}
+        >
+          <ArrowLeft size={18} />
+        </button>
+        <div
+          className="project-grid"
+          ref={projectGridRef}
+          tabIndex={canScrollBackward || canScrollForward ? 0 : -1}
+          aria-label="All projects"
+          onKeyDown={handleCarouselKeyDown}
+        >
+          {visibleProjects.map((project, index) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              index={index}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </div>
+        <button
+          className="project-carousel-button icon-button"
+          type="button"
+          aria-label="Next projects"
+          disabled={!canScrollForward}
+          onClick={() => moveCarousel(1)}
+        >
+          <ArrowRight size={18} />
+        </button>
       </div>
       {visibleProjects.length === 0 && (
         <p className="empty-projects" role="status">No verified projects in this category yet.</p>

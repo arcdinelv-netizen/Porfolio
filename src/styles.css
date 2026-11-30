@@ -440,6 +440,7 @@ h1, h2, h3, p { margin-top: 0; }
 .projects-section { padding-bottom: clamp(62px, 7vw, 88px); }
 .projects-section .section-heading { margin-bottom: 24px; }
 .project-toolbar { margin-bottom: 18px; }
+.project-carousel-button { display: none; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px 20px; }
 .project-card { min-width: 0; transition: transform 300ms var(--ease); }
 .project-card-link { display: block; height: 100%; }
@@ -511,12 +512,23 @@ h1, h2, h3, p { margin-top: 0; }
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 900px) {
+  .project-carousel { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; gap: 8px; }
+  .project-carousel-button { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; color: var(--text-muted); transition: color 180ms ease, border-color 180ms ease, opacity 180ms ease; }
+  .project-carousel-button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .project-carousel-button:disabled { cursor: not-allowed; opacity: 0.35; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+  .project-grid { display: flex; min-width: 0; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .project-grid::-webkit-scrollbar { display: none; }
+  .project-grid:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .project-grid .project-card { flex: 0 0 calc((100% - 16px) / 2); scroll-snap-align: start; }
   .project-details-shell { min-height: calc(100vh - 60px); }
 }
 
 @media (max-width: 640px) {
-  .project-grid { grid-template-columns: 1fr; gap: 21px; }
+  .project-carousel { grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 5px; margin-inline: -20px; padding-inline: 8px; }
+  .project-carousel-button { width: 42px; height: 42px; }
+  .project-grid { gap: 21px; }
+  .project-grid .project-card { flex-basis: 100%; }
   .project-card-image { aspect-ratio: 16 / 10; }
   .project-card-open { opacity: 1; transform: none; }
   .project-card-copy { padding-top: 10px; }
