@@ -36,8 +36,8 @@ export const navigation = [
 export const projectFilters = [
   "All Projects",
   "Web Development",
+  "App Development",
   "Game Development",
-  "Multimedia",
   "Graphic Design",
   "Academic Projects",
 ];
@@ -90,8 +90,7 @@ export const projects = [
   {
     slug: "pampangas-best-app",
     title: "Pampangga's Best App",
-    category: "Mobile App",
-    filterCategory: "Multimedia",
+    category: "App Development",
     tools: [],
     description:
       "A mobile cooking companion concept with separate customer and admin entry points.",
@@ -157,6 +156,48 @@ export const projects = [
         alt: "3D model project shown in Autodesk 3ds Max",
       },
     ],
+  },
+  {
+    slug: "poster-design-collection",
+    title: "Poster Design Collection",
+    category: "Graphic Design",
+    description:
+      "A collection of promotional poster designs for food and beverage brands.",
+    overview:
+      "This collection brings together menu, promotional, and announcement posters created for a range of food businesses.",
+    cover: "/assets/pictures/Poster/Stack Culture.png",
+    coverFit: "contain",
+    photos: [
+      {
+        src: "/assets/pictures/Poster/Crave Ritual.png",
+        alt: "Crave Ritual cafe menu poster featuring coffee and iced drinks",
+      },
+      {
+        src: "/assets/pictures/Poster/Prime Kagat.png",
+        alt: "Prime Kagat burger promotion poster",
+      },
+      {
+        src: "/assets/pictures/Poster/were closed.png",
+        alt: "We're Closed donut shop announcement poster",
+      },
+      {
+        src: "/assets/pictures/Poster/Melt Society.png",
+        alt: "Melt Society iced coffee promotion poster",
+      },
+      {
+        src: "/assets/pictures/Poster/Puyat Club.png",
+        alt: "Puyat Club iced coffee menu poster",
+      },
+      {
+        src: "/assets/pictures/Poster/Salpak House.png",
+        alt: "Salpak House burger promotion poster",
+      },
+      {
+        src: "/assets/pictures/Poster/Stack Culture.png",
+        alt: "Stack Culture burger promotion poster",
+      },
+    ],
+    videos: [],
   },
   {
     slug: "calculator-activity",

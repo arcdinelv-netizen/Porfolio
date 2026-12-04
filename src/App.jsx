@@ -11,18 +11,20 @@ import {
   Database,
   FileText,
   GraduationCap,
+  Home,
   Image,
   Languages,
+  Mail,
   MapPin,
-  Menu,
   Monitor,
   Moon,
   MousePointer2,
   Phone,
+  BriefcaseBusiness,
   Sun,
   Terminal,
+  UserRound,
   Wrench,
-  X,
 } from "lucide-react";
 import {
   certification,
@@ -48,6 +50,14 @@ const iconMap = {
   file: FileText,
   image: Image,
 };
+
+const mobileNavigationItems = [
+  { label: "Home", href: "#home", icon: Home, section: "home" },
+  { label: "Projects", href: "#projects", icon: BriefcaseBusiness, section: "projects" },
+  { label: "Skills", href: "#skills", icon: Wrench, section: "skills" },
+  { label: "About", href: "#experience", icon: UserRound, section: "experience" },
+  { label: "Contact", href: "#contact", icon: Mail, section: "contact" },
+];
 
 function useReveal(refreshKey) {
   useEffect(() => {
@@ -75,15 +85,11 @@ function useReveal(refreshKey) {
 }
 
 function Header({ theme, onThemeToggle, isProjectPage, onNavigate }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
   const headerNavigation = isProjectPage
     ? [{ label: "All Projects", href: "/#projects" }]
     : navigation;
 
   const handleNavigation = (event, href) => {
-    closeMenu();
     if (href.startsWith("/")) {
       event.preventDefault();
       onNavigate(href);
@@ -109,32 +115,62 @@ function Header({ theme, onThemeToggle, isProjectPage, onNavigate }) {
         <span className="brand-name">{profile.firstName}<span>.</span></span>
         </a>
 
-        <button
-          className="menu-toggle icon-button"
-          type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-
-        <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+        <nav className="main-nav" aria-label="Main navigation">
           {headerNavigation.map((item) => (
             <a href={item.href} key={item.href} onClick={(event) => handleNavigation(event, item.href)}>{item.label}</a>
           ))}
-          <button
-            className="theme-toggle"
-            type="button"
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            onClick={onThemeToggle}
-          >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-            <span>{theme === "dark" ? "Light" : "Dark"}</span>
-          </button>
         </nav>
+        <button
+        className="theme-toggle"
+        type="button"
+        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        onClick={onThemeToggle}
+        >
+        {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
       </div>
     </header>
+  );
+}
+
+function MobileNavigation() {
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const sections = mobileNavigationItems
+      .map(({ section }) => document.getElementById(section))
+      .filter(Boolean);
+
+    if (!("IntersectionObserver" in window)) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visibleSections[0]) setActiveSection(visibleSections[0].target.id);
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <nav className="mobile-bottom-nav" aria-label="Section navigation">
+      {mobileNavigationItems.map(({ label, href, icon: Icon, section }) => (
+        <a
+        className={`mobile-nav-item${activeSection === section ? " is-active" : ""}`}
+        href={href}
+        key={section}
+        aria-current={activeSection === section ? "location" : undefined}
+        >
+        <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
+        <span>{label}</span>
+        </a>
+      ))}
+    </nav>
   );
 }
 
@@ -242,7 +278,7 @@ function Projects({ onNavigate }) {
     const maxScroll = projectGrid.scrollWidth - projectGrid.clientWidth;
     projectGrid.scrollTo({
       left: Math.max(0, Math.min(projectGrid.scrollLeft + direction * distance, maxScroll)),
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   };
 
@@ -261,7 +297,7 @@ function Projects({ onNavigate }) {
           <span className="section-index mono">02 — CREATIVE STUDIO</span>
           <h2>All <span className="serif-italic">projects.</span></h2>
         </div>
-        <p>Selected web, multimedia, and interactive work.</p>
+        <p>Selected web, app development, graphic design, and interactive work.</p>
       </div>
       <div className="project-toolbar">
         <div className="filter-list" role="group" aria-label="Filter projects by category">
@@ -609,6 +645,7 @@ export default function App() {
         isProjectPage={isProjectPage}
         onNavigate={navigateTo}
       />
+      {!isProjectPage && <MobileNavigation />}
       <main id="main">
         {isProjectPage ? (
           <ProjectDetails
